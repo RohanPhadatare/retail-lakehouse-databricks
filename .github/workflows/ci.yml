@@ -27,6 +27,11 @@ jobs:
       
           echo "Git configuration:"
           git config --list --show-origin
+      - name: Configure Git SHA-256
+        run: |
+          git config --global init.defaultObjectFormat sha256
+          git config --global protocol.version 2
+          git config --global --get init.defaultObjectFormat
     
       - name: Checkout repository
         uses: actions/checkout@v4
