@@ -15,31 +15,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Diagnose Git environment
-        run: |
-          echo "Git version:"
-          git --version
-      
-          echo "Default object format:"
-          git init /tmp/git-sha-check
-          cd /tmp/git-sha-check
-          git rev-parse --show-object-format
-      
-          echo "Git configuration:"
-          git config --list --show-origin
-      - name: Configure Git SHA-256
-        run: |
-          git config --global init.defaultObjectFormat sha256
-          git config --global protocol.version 2
-          git config --global --get init.defaultObjectFormat
-    
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6.0.3
         with:
-          repository: ${{ github.repository }}
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
-          persist-credentials: true
 
       - name: Set up Python
         uses: actions/setup-python@v5
