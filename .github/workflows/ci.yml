@@ -15,6 +15,19 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Diagnose Git environment
+        run: |
+          echo "Git version:"
+          git --version
+      
+          echo "Default object format:"
+          git init /tmp/git-sha-check
+          cd /tmp/git-sha-check
+          git rev-parse --show-object-format
+      
+          echo "Git configuration:"
+          git config --list --show-origin
+    
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
